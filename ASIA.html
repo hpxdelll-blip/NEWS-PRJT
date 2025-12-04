@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southeast Asia - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1e3c72;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .country-selector {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .country-btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .country-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .country-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content-area {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .country-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .country-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .country-content h2 {
+            color: #1e3c72;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section p, .section ul {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .icon {
+            font-size: 1.2em;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .country-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">🌏 Southeast Asia</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#countries">Countries</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" id="home">
+        <h1>🌏 SOUTHEAST ASIA</h1>
+        <p>Discover 11 Amazing Nations</p>
+        <p>History • Culture • Cuisine • Cinema • Tourism • Politics</p>
+    </div>
+
+    <div class="country-selector" id="countries">
+        <div class="country-grid">
+            <button class="country-btn" onclick="showCountry('indonesia')">🇮🇩 Indonesia</button>
+            <button class="country-btn" onclick="showCountry('thailand')">🇹🇭 Thailand</button>
+            <button class="country-btn" onclick="showCountry('vietnam')">🇻🇳 Vietnam</button>
+            <button class="country-btn" onclick="showCountry('philippines')">🇵🇭 Philippines</button>
+            <button class="country-btn" onclick="showCountry('myanmar')">🇲🇲 Myanmar</button>
+            <button class="country-btn" onclick="showCountry('malaysia')">🇲🇾 Malaysia</button>
+            <button class="country-btn" onclick="showCountry('singapore')">🇸🇬 Singapore</button>
+            <button class="country-btn" onclick="showCountry('cambodia')">🇰🇭 Cambodia</button>
+            <button class="country-btn" onclick="showCountry('laos')">🇱🇦 Laos</button>
+            <button class="country-btn" onclick="showCountry('brunei')">🇧🇳 Brunei</button>
+            <button class="country-btn" onclick="showCountry('timor')">🇹🇱 Timor-Leste</button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <!-- Indonesia -->
+        <div class="country-content" id="indonesia">
+            <h2>🇮🇩 Indonesia</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Indonesia is the world's largest archipelago with over 17,000 islands. Ancient Hindu-Buddhist kingdoms like Srivijaya and Majapahit flourished here. <span class="highlight">Dutch colonization</span> lasted over 350 years until independence in 1945 under Sukarno. The nation formed from diverse ethnic groups including Javanese, Sundanese, and hundreds of others.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Nasi Goreng</strong> - Fried rice with sweet soy sauce</li>
+                    <li><strong>Rendang</strong> - Spicy slow-cooked beef curry</li>
+                    <li><strong>Satay</strong> - Grilled meat skewers with peanut sauce</li>
+                    <li><strong>Gado-Gado</strong> - Vegetable salad with peanut dressing</li>
+                    <li><strong>Soto</strong> - Traditional soup with various regional styles</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>The Raid</strong> (2011) - Action thriller</li>
+                    <li><strong>Pengabdi Setan</strong> (2017) - Horror</li>
+                    <li><strong>Laskar Pelangi</strong> (2008) - Drama</li>
+                    <li><strong>Ada Apa Dengan Cinta?</strong> (2002) - Romance</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Bali</strong> - Beaches, temples, and rice terraces</li>
+                    <li><strong>Borobudur Temple</strong> - World's largest Buddhist temple</li>
+                    <li><strong>Komodo Island</strong> - Home to Komodo dragons</li>
+                    <li><strong>Raja Ampat</strong> - World-class diving destination</li>
+                    <li><strong>Jakarta</strong> - Capital city with modern attractions</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Presidential Republic</span>. President Prabowo Subianto took office in October 2024. Indonesia is the world's third-largest democracy with a multi-party system. It's a founding member of ASEAN and the largest economy in Southeast Asia.</p>
+            </div>
+        </div>
+
+        <!-- Thailand -->
+        <div class="country-content" id="thailand">
+            <h2>🇹🇭 Thailand</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Formerly known as Siam, Thailand is the only Southeast Asian nation never colonized. The <span class="highlight">Sukhothai Kingdom</span> (13th century) is considered the first Thai kingdom. The Chakri Dynasty, established in 1782, continues today. Thailand modernized in the 20th century while preserving its monarchy and Buddhist traditions.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Pad Thai</strong> - Stir-fried rice noodles</li>
+                    <li><strong>Tom Yum Goong</strong> - Spicy shrimp soup</li>
+                    <li><strong>Green Curry</strong> - Creamy coconut-based curry</li>
+                    <li><strong>Som Tam</strong> - Spicy green papaya salad</li>
+                    <li><strong>Mango Sticky Rice</strong> - Sweet dessert</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>Ong-Bak</strong> (2003) - Martial arts action</li>
+                    <li><strong>Shutter</strong> (2004) - Horror thriller</li>
+                    <li><strong>The King and I</strong> (1956) - Historical musical</li>
+                    <li><strong>Uncle Boonmee</strong> (2010) - Art film (Palme d'Or winner)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Bangkok</strong> - Grand Palace, temples, nightlife</li>
+                    <li><strong>Phuket</strong> - Beautiful beaches and islands</li>
+                    <li><strong>Chiang Mai</strong> - Mountain temples and culture</li>
+                    <li><strong>Ayutthaya</strong> - Ancient capital ruins (UNESCO site)</li>
+                    <li><strong>Phi Phi Islands</strong> - Stunning tropical paradise</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Constitutional Monarchy</span>. King Maha Vajiralongkorn (Rama X) is the monarch. Prime Minister Srettha Thavisin leads the government. Thailand has experienced political tensions between royalists and pro-democracy movements. The military has significant political influence.</p>
+            </div>
+        </div>
+
+        <!-- Vietnam -->
+        <div class="country-content" id="vietnam">
+            <h2>🇻🇳 Vietnam</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Vietnam has over 4,000 years of history. It was under <span class="highlight">Chinese rule</span> for 1,000 years before independence in 938 AD. French colonization (1887-1954) was followed by the Vietnam War (1955-1975), which ended with reunification under communist rule. The Đổi Mới reforms (1986) opened the economy to market forces.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Phở</strong> - Rice noodle soup with beef or chicken</li>
+                    <li><strong>Bánh Mì</strong> - Vietnamese sandwich</li>
+                    <li><strong>Bún Chả</strong> - Grilled pork with noodles</li>
+                    <li><strong>Gỏi Cuốn</strong> - Fresh spring rolls</li>
+                    <li><strong>Cao Lầu</strong> - Hoi An specialty noodles</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>The Scent of Green Papaya</strong> (1993) - Oscar nominated</li>
+                    <li><strong>Apocalypse Now</strong> (1979) - American war film set in Vietnam</li>
+                    <li><strong>Cyclo</strong> (1995) - Vietnamese crime drama</li>
+                    <li><strong>The Quiet American</strong> (2002) - Historical drama</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Ha Long Bay</strong> - UNESCO World Heritage limestone karsts</li>
+                    <li><strong>Hanoi</strong> - Capital with Old Quarter and French architecture</li>
+                    <li><strong>Ho Chi Minh City</strong> - Bustling metropolis</li>
+                    <li><strong>Hoi An</strong> - Ancient town with lantern-lit streets</li>
+                    <li><strong>Sapa</strong> - Mountain terraces and ethnic minorities</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Socialist Republic</span> with one-party communist rule. The Communist Party of Vietnam holds power with collective leadership. President Tô Lâm and Prime Minister Phạm Minh Chính lead the government. Vietnam maintains close ties with China while expanding relations with the US and other nations.</p>
+            </div>
+        </div>
+
+        <!-- Philippines -->
+        <div class="country-content" id="philippines">
+            <h2>🇵🇭 Philippines</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>The Philippines is named after King Philip II of Spain. <span class="highlight">Spanish colonization</span> lasted 333 years (1565-1898), followed by American rule (1898-1946). The archipelago of 7,641 islands has diverse indigenous cultures. Independence was gained in 1946, making it Asia's first democratic republic.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Adobo</strong> - Meat braised in vinegar and soy sauce</li>
+                    <li><strong>Lechon</strong> - Roasted whole pig</li>
+                    <li><strong>Sinigang</strong> - Sour tamarind soup</li>
+                    <li><strong>Lumpia</strong> - Filipino spring rolls</li>
+                    <li><strong>Halo-Halo</strong> - Mixed shaved ice dessert</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>Heneral Luna</strong> (2015) - Historical war film</li>
+                    <li><strong>Himala</strong> (1982) - Drama classic</li>
+                    <li><strong>On the Job</strong> (2013) - Crime thriller</li>
+                    <li><strong>Metro Manila</strong> (2013) - British-Filipino drama</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Boracay</strong> - White sand beaches and water sports</li>
+                    <li><strong>Palawan</strong> - El Nido and underground river</li>
+                    <li><strong>Manila</strong> - Historic Intramuros and modern city</li>
+                    <li><strong>Banaue Rice Terraces</strong> - Ancient terraces</li>
+                    <li><strong>Cebu</strong> - Diving, beaches, and historical sites</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Presidential Republic</span>. President Ferdinand "Bongbong" Marcos Jr. (son of former dictator) has been in office since 2022. The country has a bicameral legislature and strong democratic institutions despite historical political challenges. Key ally of the United States with territorial disputes with China in the South China Sea.</p>
+            </div>
+        </div>
+
+        <!-- Myanmar -->
+        <div class="country-content" id="myanmar">
+            <h2>🇲🇲 Myanmar (Burma)</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Myanmar has ancient kingdoms dating back millennia, including the Pagan Kingdom (9th-13th centuries). <span class="highlight">British colonial rule</span> lasted from 1824-1948. After independence, military juntas ruled for decades. Brief democratic opening (2011-2021) ended with a military coup in February 2021.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Mohinga</strong> - Fish noodle soup (national dish)</li>
+                    <li><strong>Laphet Thoke</strong> - Fermented tea leaf salad</li>
+                    <li><strong>Shan Noodles</strong> - Rice noodles with chicken/pork</li>
+                    <li><strong>Ohn No Khao Swè</strong> - Coconut chicken noodles</li>
+                    <li><strong>Burmese Curry</strong> - Oil-based curry dishes</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>The Lady</strong> (2011) - Biographical film about Aung San Suu Kyi</li>
+                    <li><strong>Rambo</strong> (2008) - Part set in Myanmar</li>
+                    <li><strong>Beyond Rangoon</strong> (1995) - Political thriller</li>
+                    <li><strong>The Moon Princess</strong> - Traditional Burmese films</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Bagan</strong> - Over 2,000 ancient Buddhist temples</li>
+                    <li><strong>Yangon</strong> - Shwedagon Pagoda and colonial buildings</li>
+                    <li><strong>Inle Lake</strong> - Floating gardens and leg-rowing fishermen</li>
+                    <li><strong>Mandalay</strong> - Cultural and religious center</li>
+                    <li><strong>Ngapali Beach</strong> - Pristine coastal destination</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Military Junta</span>. The Tatmadaw (military) seized power in February 2021, overthrowing the elected government. Civil war continues between military forces and resistance groups. Aung San Suu Kyi is imprisoned. The country faces international sanctions and humanitarian crisis.</p>
+            </div>
+        </div>
+
+        <!-- Malaysia -->
+        <div class="country-content" id="malaysia">
+            <h2>🇲🇾 Malaysia</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Malaysia's history includes ancient Malay kingdoms and the powerful Melaka Sultanate (15th century). <span class="highlight">British colonization</span> united the peninsula. Independence came in 1957 (Malaya) and Malaysia was formed in 1963 including Sabah and Sarawak. It's a multiethnic nation with Malays, Chinese, Indians, and indigenous peoples.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Nasi Lemak</strong> - Coconut rice with sambal (national dish)</li>
+                    <li><strong>Satay</strong> - Grilled meat skewers</li>
+                    <li><strong>Rendang</strong> - Spicy meat curry</li>
+                    <li><strong>Laksa</strong> - Spicy noodle soup</li>
+                    <li><strong>Roti Canai</strong> - Flaky flatbread with curry</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>The Journey</strong> (2014) - Comedy drama</li>
+                    <li><strong>Bunohan</strong> (2011) - Martial arts drama</li>
+                    <li><strong>Sepet</strong> (2004) - Romance</li>
+                    <li><strong>Crazy Rich Asians</strong> (2018) - Partly set in Malaysia</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Petronas Twin Towers</strong> - Iconic Kuala Lumpur landmark</li>
+                    <li><strong>Langkawi</strong> - Island paradise with beaches</li>
+                    <li><strong>Penang</strong> - George Town UNESCO site and food haven</li>
+                    <li><strong>Cameron Highlands</strong> - Tea plantations and cool climate</li>
+                    <li><strong>Malacca</strong> - Historic port city</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Federal Constitutional Monarchy</span>. King (Yang di-Pertuan Agong) is elected from nine state sultans for 5-year terms. Prime Minister Anwar Ibrahim leads the government since 2022. Multi-party parliamentary democracy with coalition government. Strong economy and moderate Islamic governance.</p>
+            </div>
+        </div>
+
+        <!-- Singapore -->
+        <div class="country-content" id="singapore">
+            <h2>🇸🇬 Singapore</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Founded by Sir Stamford Raffles in 1819 as a British trading post. Singapore was part of <span class="highlight">Malaysia (1963-1965)</span> before separation and full independence. Under Lee Kuan Yew's leadership, it transformed from a developing nation into a First World city-state in one generation through strict governance and economic planning.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Hainanese Chicken Rice</strong> - National dish</li>
+                    <li><strong>Chili Crab</strong> - Iconic seafood dish</li>
+                    <li><strong>Laksa</strong> - Spicy coconut noodle soup</li>
+                    <li><strong>Satay</strong> - Grilled skewers with peanut sauce</li>
+                    <li><strong>Char Kway Teow</strong> - Stir-fried flat noodles</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>Crazy Rich Asians</strong> (2018) - Romantic comedy blockbuster</li>
+                    <li><strong>Ilo Ilo</strong> (2013) - Cannes Camera d'Or winner</li>
+                    <li><strong>I Not Stupid</strong> (2002) - Comedy about education</li>
+                    <li><strong>881</strong> (2007) - Musical comedy</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Marina Bay Sands</strong> - Iconic hotel and skypark</li>
+                    <li><strong>Gardens by the Bay</strong> - Futuristic gardens with Supertrees</li>
+                    <li><strong>Sentosa Island</strong> - Universal Studios and beaches</li>
+                    <li><strong>Chinatown & Little India</strong> - Ethnic enclaves</li>
+                    <li><strong>Singapore Zoo & Night Safari</strong> - World-class wildlife parks</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Parliamentary Republic</span>. President Tharman Shanmugaratnam (ceremonial head) and Prime Minister Lawrence Wong (since May 2024). The People's Action Party (PAP) has dominated since independence. Singapore is known for efficient governance, low corruption, strict laws, and being a global financial hub.</p>
+            </div>
+        </div>
+
+        <!-- Cambodia -->
+        <div class="country-content" id="cambodia">
+            <h2>🇰🇭 Cambodia</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Cambodia's golden age was the <span class="highlight">Khmer Empire</span> (9th-15th centuries), which built Angkor Wat. French colonization (1863-1953) was followed by independence. The horrific Khmer Rouge regime (1975-1979) killed nearly 2 million people. UN-supervised elections in 1993 began modern Cambodia.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Fish Amok</strong> - Coconut fish curry (national dish)</li>
+                    <li><strong>Nom Banh Chok</strong> - Khmer noodles with fish gravy</li>
+                    <li><strong>Lok Lak</strong> - Stir-fried beef with lime and pepper</li>
+                    <li><strong>Bai Sach Chrouk</strong> - Pork and rice breakfast</li>
+                    <li><strong>Kuy Teav</strong> - Pork noodle soup</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>First They Killed My Father</strong> (2017) - Khmer Rouge drama</li>
+                    <li><strong>The Killing Fields</strong> (1984) - Historical drama</li>
+                    <li><strong>Tomb Raider</strong> (2001) - Action film featuring Angkor Wat</li>
+                    <li><strong>City of Ghosts</strong> (2002) - Crime thriller</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Angkor Wat</strong> - World's largest religious monument</li>
+                    <li><strong>Phnom Penh</strong> - Capital with Royal Palace and museums</li>
+                    <li><strong>Siem Reap</strong> - Gateway to Angkor temples</li>
+                    <li><strong>Sihanoukville</strong> - Beaches and islands</li>
+                    <li><strong>Tonlé Sap</strong> - Southeast Asia's largest freshwater lake</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Constitutional Monarchy</span>. King Norodom Sihamoni is monarch. Prime Minister Hun Manet (son of longtime leader Hun Sen) took office in 2023. The Cambodian People's Party dominates politics. Close ties with China and criticized for authoritarian governance and restricted political freedoms.</p>
+            </div>
+        </div>
+
+        <!-- Laos -->
+        <div class="country-content" id="laos">
+            <h2>🇱🇦 Laos</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Ancient <span class="highlight">Lan Xang Kingdom</span> ("Million Elephants") unified Laos in the 14th century. French colonization (1893-1953) was followed by civil war during the Vietnam War era. The communist Pathet Lao took control in 1975, establishing the Lao People's Democratic Republic. Economic reforms began in 1986.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Larb</strong> - Spicy minced meat salad (national dish)</li>
+                    <li><strong>Sticky Rice</strong> - Staple served in bamboo baskets</li>
+                    <li><strong>Tam Mak Hoong</strong> - Spicy green papaya salad</li>
+                    <li><strong>Or Lam</strong> - Stew with vegetables and herbs</li>
+                    <li><strong>Khao Piak Sen</strong> - Rice noodle soup</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>The Rocket</strong> (2013) - Coming-of-age drama</li>
+                    <li><strong>Good Morning, Luang Prabang</strong> (2008) - Romance</li>
+                    <li><strong>Sabaidee Luang Prabang</strong> (2008) - Korean-Lao romance</li>
+                    <li><strong>At the Horizon</strong> (2011) - Award-winning drama</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Luang Prabang</strong> - UNESCO city with temples and French colonial architecture</li>
+                    <li><strong>Vang Vieng</strong> - Limestone karsts and adventure tourism</li>
+                    <li><strong>Plain of Jars</strong> - Ancient megalithic archaeological site</li>
+                    <li><strong>Vientiane</strong> - Capital with Pha That Luang stupa</li>
+                    <li><strong>4000 Islands</strong> - Mekong River islands and waterfalls</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Socialist Republic</span> with one-party communist rule. The Lao People's Revolutionary Party holds all power. President Thongloun Sisoulith and Prime Minister Sonexay Siphandone lead the government. Laos maintains close ties with Vietnam and China. Landlocked nation focused on hydropower development and becoming a "land-linked" trade hub.</p>
+            </div>
+        </div>
+
+        <!-- Brunei -->
+        <div class="country-content" id="brunei">
+            <h2>🇧🇳 Brunei</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>The <span class="highlight">Bruneian Empire</span> controlled much of Borneo and the Philippines in the 15th-17th centuries. British protectorate status lasted from 1888 until full independence in 1984. Brunei is one of the world's smallest but wealthiest nations due to massive oil and gas reserves. The current sultan's family has ruled for over 600 years.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Ambuyat</strong> - Sticky sago starch (national dish)</li>
+                    <li><strong>Nasi Katok</strong> - Fried chicken with rice and sambal</li>
+                    <li><strong>Soto Brunei</strong> - Spicy beef soup</li>
+                    <li><strong>Kueh Malaya</strong> - Colorful layered cake</li>
+                    <li><strong>Roti John</strong> - Omelette sandwich</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>Yasmine</strong> (2014) - First feature film about tradition vs modernity</li>
+                    <li><strong>Gema Dari Menara</strong> (2008) - Documentary</li>
+                    <li>Note: Brunei has a small film industry due to strict Islamic laws</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Omar Ali Saifuddien Mosque</strong> - Stunning Islamic architecture</li>
+                    <li><strong>Kampong Ayer</strong> - World's largest water village</li>
+                    <li><strong>Ulu Temburong National Park</strong> - Pristine rainforest</li>
+                    <li><strong>Istana Nurul Iman</strong> - World's largest residential palace</li>
+                    <li><strong>Jerudong Park</strong> - Amusement park</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Absolute Monarchy</span>. Sultan Hassanal Bolkiah has ruled since 1967 and serves as Prime Minister, Defense Minister, and Finance Minister. Brunei implements strict Sharia law. No income tax for citizens due to oil wealth. The country maintains close defense ties with Singapore and the UK.</p>
+            </div>
+        </div>
+
+        <!-- Timor-Leste -->
+        <div class="country-content" id="timor">
+            <h2>🇹🇱 Timor-Leste (East Timor)</h2>
+            
+            <div class="section">
+                <h3><span class="icon">📜</span> History & Origin</h3>
+                <p>Former <span class="highlight">Portuguese colony</span> (16th century-1975), Timor-Leste was invaded by Indonesia shortly after declaring independence. After 24 years of occupation and resistance, a UN-supervised referendum in 1999 led to independence in 2002, making it the 21st century's first new sovereign state and Asia's youngest nation.</p>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🍜</span> Famous Food</h3>
+                <ul>
+                    <li><strong>Ikan Sabuko</strong> - Grilled fish with tamarind</li>
+                    <li><strong>Batar Da'an</strong> - Corn and mung bean stew</li>
+                    <li><strong>Caril</strong> - Portuguese-influenced curry</li>
+                    <li><strong>Katupa</strong> - Rice cooked in coconut leaves</li>
+                    <li><strong>Budu</strong> - Traditional fermented fish sauce</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🎬</span> Famous Movies</h3>
+                <ul>
+                    <li><strong>Balibo</strong> (2009) - Australian film about journalists killed in 1975</li>
+                    <li><strong>Beatriz's War</strong> (2013) - First Timorese feature film</li>
+                    <li><strong>A Guerra da Beatriz</strong> - War drama</li>
+                    <li>Note: Growing but small film industry</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏖️</span> Famous Tourist Places</h3>
+                <ul>
+                    <li><strong>Dili</strong> - Capital with Cristo Rei statue and beaches</li>
+                    <li><strong>Atauro Island</strong> - World-class diving destination</li>
+                    <li><strong>Jaco Island</strong> - Uninhabited pristine island</li>
+                    <li><strong>Mount Ramelau</strong> - Highest peak in Timor-Leste</li>
+                    <li><strong>Com Beach</strong> - Beautiful coastal area</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3><span class="icon">🏛️</span> Current Political Status</h3>
+                <p><span class="highlight">Democratic Republic</span>. President José Ramos-Horta (Nobel Peace Prize laureate) returned to office in 2022. Prime Minister Xanana Gusmão leads the government. The country faces economic challenges despite oil and gas revenues. UN peacekeeping missions ended in 2012. Relations with Indonesia have normalized.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="about">
+        <h3>About Southeast Asia</h3>
+        <p>Southeast Asia consists of 11 diverse nations with rich history, vibrant cultures, delicious cuisines, and stunning landscapes. From ancient temples to modern megacities, this region offers incredible diversity and opportunity.</p>
+        <p style="margin-top: 15px;">© 2024 Southeast Asia Guide | Created for educational purposes</p>
+    </footer>
+
+    <script>
+        function showCountry(countryId) {
+            // Hide all country contents
+            const allContents = document.querySelectorAll('.country-content');
+            allContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const allButtons = document.querySelectorAll('.country-btn');
+            allButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected country
+            const selectedContent = document.getElementById(countryId);
+            if (selectedContent) {
+                selectedContent.classList.add('active');
+                
+                // Scroll to content
+                selectedContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
